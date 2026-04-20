@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sfumato Hair — Hobart</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:ital,wght@0,100;0,200;0,300;0,400;0,500;1,200;1,300&family=Inter:wght@300;400;500&family=Marcellus&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --black: #000;
+  --dark: #0c0c0c;
+  --grey-900: #151515;
+  --grey-850: #1a1a1a;
+  --grey-800: #222;
+  --grey-700: #333;
+  --grey-600: #4a4a4a;
+  --grey-500: #6a6a6a;
+  --grey-400: #8a8a8a;
+  --grey-300: #aaa;
+  --grey-200: #ccc;
+  --silver: #d4d4d4;
+  --bright: #e8e8e8;
+  --white: #fff;
+  --display: 'Josefin Sans', sans-serif;
+  --serif: 'Marcellus', Georgia, serif;
+  --body: 'Inter', sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--body);
+  background: var(--black);
+  color: var(--grey-300);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+a { color: inherit; text-decoration: none; }
+
+/* subtle chrome — only used sparingly */
+.soft-chrome {
+  background: linear-gradient(165deg, #bbb 0%, #e8e8e8 40%, #999 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ─── NAV ─── */
+.nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  padding: 26px 48px;
+  display: flex; justify-content: space-between; align-items: center;
+  transition: all 0.4s;
+}
+
+.nav.scrolled {
+  background: rgba(0,0,0,0.88);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  padding: 16px 48px;
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+}
+
+.nav-logo img { height: 28px; opacity: 0.9; }
+
+.nav-right { display: flex; align-items: center; gap: 32px; }
+
+.nav-links { display: flex; gap: 28px; list-style: none; }
+
+.nav-links a {
+  font-family: var(--display);
+  font-size: 17px; font-weight: 300; letter-spacing: 2.5px;
+  text-transform: lowercase; color: var(--grey-400);
+  transition: color 0.3s;
+}
+
+.nav-links a:hover { color: var(--bright); }
+
+.nav-book {
+  font-family: var(--display);
+  font-size: 17px; font-weight: 400; letter-spacing: 2.5px;
+  text-transform: lowercase; color: var(--black);
+  background: var(--silver);
+  padding: 10px 26px;
+  transition: all 0.3s;
+}
+
+.nav-book:hover {
+  background: var(--bright);
+  box-shadow: 0 0 16px rgba(255,255,255,0.06);
+}
+
+.nav-toggle {
+  display: none; background: none; border: none; cursor: pointer;
+  flex-direction: column; gap: 5px; padding: 4px;
+}
+.nav-toggle span { width: 20px; height: 1px; background: var(--grey-400); }
+
+/* ─── HERO ─── */
+.hero {
+  height: 100vh; min-height: 600px;
+  position: relative;
+  display: flex; align-items: flex-end;
+  padding: 0 48px 72px;
+  overflow: hidden;
+}
+
+.hero-bg {
+  position: absolute; inset: 0;
+  background: url('https://static.wixstatic.com/media/a59a43_74f5d4e772884e86aef1cfbe27677d1c~mv2.jpg/v1/fill/w_1920,h_1280,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/a59a43_74f5d4e772884e86aef1cfbe27677d1c~mv2.jpg') center 30% / cover no-repeat;
+  opacity: 0.4;
+}
+
+.hero-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(0,0,0,0.5) 0%,
+    rgba(0,0,0,0.15) 30%,
+    rgba(0,0,0,0.25) 60%,
+    rgba(0,0,0,0.92) 100%
+  );
+}
+
+.hero-content {
+  position: relative; z-index: 2;
+  max-width: 720px;
+}
+
+.hero-logo {
+  width: clamp(140px, 14vw, 190px);
+  opacity: 0.9;
+  margin-bottom: 24px;
+}
+
+.hero-headline {
+  font-family: var(--display);
+  font-size: clamp(36px, 6vw, 72px);
+  font-weight: 200;
+  letter-spacing: 2px;
+  color: var(--bright);
+  line-height: 1.2;
+  margin-bottom: 16px;
+  white-space: nowrap;
+}
+
+.hero-sub {
+  font-size: 17px; font-weight: 300;
+  color: var(--grey-400);
+  line-height: 1.7;
+  max-width: 420px;
+  margin-bottom: 36px;
+}
+
+.hero-cta-row {
+  display: flex; align-items: center; gap: 20px;
+  flex-wrap: wrap;
+}
+
+.btn-silver {
+  font-family: var(--display);
+  font-size: 16px; font-weight: 400; letter-spacing: 2px;
+  color: var(--black);
+  background: var(--silver);
+  padding: 15px 40px;
+  transition: all 0.3s;
+  display: inline-block;
+}
+
+.btn-silver:hover {
+  background: var(--bright);
+  box-shadow: 0 0 24px rgba(255,255,255,0.08);
+  transform: translateY(-1px);
+}
+
+.btn-outline {
+  font-family: var(--display);
+  font-size: 16px; font-weight: 300; letter-spacing: 2px;
+  color: var(--grey-300);
+  border: 1px solid var(--grey-700);
+  padding: 14px 40px;
+  transition: all 0.3s;
+  display: inline-block;
+}
+
+.btn-outline:hover {
+  border-color: var(--grey-400);
+  color: var(--bright);
+}
+
+.hero-scroll {
+  position: absolute; bottom: 48px; right: 48px; z-index: 2;
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+}
+
+.hero-scroll p {
+  font-family: var(--display);
+  font-size: 17px; letter-spacing: 3px;
+  color: var(--grey-600);
+  writing-mode: vertical-lr;
+}
+
+.hero-scroll .tick {
+  width: 1px; height: 32px;
+  background: linear-gradient(to bottom, var(--grey-600), transparent);
+  animation: pulse 2.5s ease infinite;
+}
+
+@keyframes pulse { 0%,100% { opacity: 0.3; } 50% { opacity: 0.8; } }
+
+/* ─── THIN DIVIDER ─── */
+.thin-divider {
+  border: none;
+  border-top: 1px solid var(--grey-850);
+  margin: 0;
+}
+
+/* ─── ABOUT / EXPRESSION ─── */
+.expression {
+  padding: 100px 48px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+}
+
+.expression-text { max-width: 500px; }
+
+.section-tag {
+  font-family: var(--display);
+  font-size: 16px; font-weight: 400; letter-spacing: 3px;
+  color: var(--grey-500);
+  margin-bottom: 14px;
+}
+
+.section-heading {
+  font-family: var(--display);
+  font-size: clamp(28px, 4vw, 44px);
+  font-weight: 200;
+  letter-spacing: 2px;
+  color: var(--bright);
+  line-height: 1.2;
+  margin-bottom: 20px;
+}
+
+.expression-text p {
+  font-size: 16px; font-weight: 300;
+  color: var(--grey-400); line-height: 1.8;
+  margin-bottom: 14px;
+}
+
+.expression-text p em {
+  font-family: var(--serif);
+  font-style: italic;
+  color: var(--grey-300);
+}
+
+.expression-image {
+  position: relative;
+}
+
+.expression-image img {
+  width: 100%; height: 480px;
+  object-fit: cover;
+  filter: brightness(0.85) contrast(1.05);
+}
+
+/* floating accent line */
+.expression-image::after {
+  content: '';
+  position: absolute;
+  top: -12px; right: -12px;
+  width: 100%; height: 100%;
+  border: 1px solid var(--grey-800);
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* ─── SERVICES (brief) ─── */
+.services {
+  padding: 80px 48px 100px;
+  background: var(--grey-900);
+  position: relative;
+}
+
+/* faint top shine */
+.services::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.05), transparent);
+}
+
+.services-header {
+  display: flex; justify-content: space-between; align-items: flex-end;
+  margin-bottom: 48px;
+  flex-wrap: wrap; gap: 24px;
+}
+
+.services-header .right-link {
+  font-family: var(--display);
+  font-size: 16px; font-weight: 300; letter-spacing: 2px;
+  color: var(--grey-400);
+  border-bottom: 1px solid var(--grey-700);
+  padding-bottom: 3px;
+  transition: all 0.3s;
+}
+
+.services-header .right-link:hover {
+  color: var(--bright);
+  border-color: var(--grey-400);
+}
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+}
+
+.svc-card {
+  background: var(--dark);
+  padding: 36px 28px;
+  transition: background 0.3s;
+  position: relative;
+}
+
+.svc-card:hover { background: var(--grey-850); }
+
+.svc-card h3 {
+  font-family: var(--display);
+  font-size: 20px; font-weight: 300;
+  letter-spacing: 1.5px;
+  color: var(--bright);
+  margin-bottom: 10px;
+}
+
+.svc-card p {
+  font-size: 16px; font-weight: 300;
+  color: var(--grey-500); line-height: 1.7;
+}
+
+.svc-card .price {
+  display: inline-block; margin-top: 16px;
+  font-family: var(--display);
+  font-size: 17px; font-weight: 300; letter-spacing: 1.5px;
+  color: var(--grey-400);
+}
+
+.services-cta {
+  text-align: center;
+  margin-top: 48px;
+}
+
+/* ─── SALON GALLERY ─── */
+.salon-gallery {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2px;
+}
+
+.salon-gallery img {
+  width: 100%; height: 260px;
+  object-fit: cover;
+  filter: brightness(0.75) contrast(1.1) saturate(0.85);
+  transition: filter 0.5s;
+}
+
+.salon-gallery img:hover {
+  filter: brightness(0.95) contrast(1) saturate(1);
+}
+
+/* ─── REVIEWS ─── */
+.reviews { padding: 100px 48px; }
+
+.reviews-header {
+  display: flex; justify-content: space-between; align-items: flex-end;
+  margin-bottom: 48px;
+  flex-wrap: wrap; gap: 24px;
+}
+
+.reviews-stat { text-align: right; }
+
+.reviews-stat .big {
+  font-family: var(--display);
+  font-size: 48px; font-weight: 100;
+  letter-spacing: 1px;
+  color: var(--silver);
+}
+
+.reviews-stat .label {
+  font-family: var(--display);
+  font-size: 16px; letter-spacing: 2px;
+  color: var(--grey-500); margin-top: 4px;
+}
+
+.reviews-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+}
+
+.review-card {
+  background: var(--grey-900);
+  padding: 36px 28px;
+  display: flex; flex-direction: column;
+  justify-content: space-between;
+  min-height: 240px;
+}
+
+.review-card .stars {
+  font-size: 16px; letter-spacing: 3px;
+  color: var(--grey-400); margin-bottom: 14px;
+}
+
+.review-card blockquote {
+  font-family: var(--serif);
+  font-size: 17px; line-height: 1.75;
+  color: var(--grey-200);
+  font-style: italic;
+  flex: 1;
+}
+
+.review-card .author {
+  margin-top: 18px; padding-top: 12px;
+  border-top: 1px solid var(--grey-800);
+}
+
+.review-card .author-name {
+  font-family: var(--display);
+  font-size: 17px; font-weight: 400; letter-spacing: 2px;
+  color: var(--silver);
+}
+
+.review-card .author-src {
+  font-size: 16px; color: var(--grey-600); margin-top: 2px;
+}
+
+/* ─── SUSTAINABILITY ─── */
+.sustain {
+  padding: 64px 48px;
+  background: var(--grey-900);
+  display: flex; align-items: center;
+  justify-content: space-between;
+  gap: 48px; flex-wrap: wrap;
+}
+
+.sustain-text { max-width: 440px; }
+
+.sustain-text p {
+  font-size: 17px; font-weight: 300;
+  color: var(--grey-400); line-height: 1.8;
+  margin-bottom: 8px;
+}
+
+.sustain-right {
+  display: flex; flex-direction: column;
+  align-items: flex-end; gap: 20px;
+}
+
+.sustain-right > img { max-width: 220px; opacity: 0.8; }
+
+.brand-logos {
+  display: flex; align-items: center; gap: 24px;
+}
+
+.brand-logos img {
+  height: 16px; opacity: 0.35; filter: brightness(1.5);
+  transition: opacity 0.3s;
+}
+
+.brand-logos img:hover { opacity: 0.7; }
+
+/* ─── BOOK CTA ─── */
+.book-cta {
+  padding: 120px 48px;
+  text-align: center;
+  position: relative;
+}
+
+.book-cta .section-heading { margin-bottom: 24px; }
+
+.book-details {
+  display: flex; justify-content: center; gap: 48px;
+  margin-bottom: 40px; flex-wrap: wrap;
+}
+
+.book-detail { text-align: center; }
+
+.book-detail .label {
+  font-family: var(--display);
+  font-size: 17px; font-weight: 400; letter-spacing: 2.5px;
+  color: var(--grey-600); margin-bottom: 5px;
+}
+
+.book-detail .value {
+  font-family: var(--display);
+  font-size: 17px; font-weight: 200;
+  letter-spacing: 1px; color: var(--grey-300);
+}
+
+.book-detail .value a { transition: color 0.3s; }
+.book-detail .value a:hover { color: var(--bright); }
+
+.cta-row {
+  display: flex; justify-content: center; gap: 16px;
+  flex-wrap: wrap;
+}
+
+/* ─── FOOTER ─── */
+.footer {
+  border-top: 1px solid var(--grey-850);
+  padding: 32px 48px;
+  display: flex; justify-content: space-between; align-items: center;
+  flex-wrap: wrap; gap: 16px;
+}
+
+.footer-left {
+  display: flex; align-items: center; gap: 20px;
+}
+
+.footer-left img { height: 16px; opacity: 0.5; }
+
+.footer-left span {
+  font-family: var(--display);
+  font-size: 16px; letter-spacing: 1.5px; color: var(--grey-600);
+}
+
+.footer-right { display: flex; gap: 20px; }
+
+.footer-right a {
+  font-family: var(--display);
+  font-size: 16px; font-weight: 300; letter-spacing: 1.5px;
+  color: var(--grey-500);
+  transition: color 0.3s;
+}
+
+.footer-right a:hover { color: var(--silver); }
+
+/* ─── REVEALS ─── */
+.reveal {
+  opacity: 0; transform: translateY(14px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.vis { opacity: 1; transform: translateY(0); }
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 1024px) {
+  .expression { grid-template-columns: 1fr; gap: 48px; }
+  .expression-image { order: -1; }
+  .expression-image::after { display: none; }
+  .services-grid { grid-template-columns: repeat(2, 1fr); }
+  .reviews-grid { grid-template-columns: 1fr 1fr; }
+  .reviews-grid .review-card:last-child { grid-column: span 2; max-width: 50%; }
+  .salon-gallery { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 768px) {
+  .nav { padding: 20px 24px; }
+  .nav.scrolled { padding: 14px 24px; }
+  .nav-links { display: none; }
+  .nav-toggle { display: flex; }
+  .nav-links.open {
+    display: flex; flex-direction: column;
+    position: absolute; top: 100%; left: 0; right: 0;
+    background: rgba(0,0,0,0.96); backdrop-filter: blur(20px);
+    padding: 24px; gap: 18px;
+    border-bottom: 1px solid var(--grey-850);
+  }
+  .hero { padding: 0 24px 56px; }
+  .hero-scroll { display: none; }
+  .expression, .services, .reviews, .book-cta { padding-left: 24px; padding-right: 24px; }
+  .sustain, .footer { padding-left: 24px; padding-right: 24px; }
+  .services-grid { grid-template-columns: 1fr; }
+  .reviews-grid { grid-template-columns: 1fr; }
+  .reviews-grid .review-card:last-child { grid-column: span 1; max-width: 100%; }
+  .salon-gallery { grid-template-columns: 1fr 1fr; }
+  .book-details { gap: 28px; }
+}
+
+@media (max-width: 480px) {
+  .salon-gallery { grid-template-columns: 1fr; }
+  .salon-gallery img { height: 200px; }
+  .expression-image img { height: 320px; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav" id="nav">
+  <a class="nav-logo" href="#">
+    <img src="https://static.wixstatic.com/media/a59a43_4899b406dc34485eb3524c401c158239~mv2.png/v1/fill/w_562,h_168,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/sfumato-logo.png" alt="Sfumato Hair">
+  </a>
+  <button class="nav-toggle" id="navToggle" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+  <div class="nav-right">
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#about">about</a></li>
+      <li><a href="#services">services</a></li>
+      <li><a href="#reviews">reviews</a></li>
+      <li><a href="#contact">contact</a></li>
+    </ul>
+    <a href="https://sfumatohair.mylocalsalon.com/OnlineBooking/v7410/Steps/SelectServices.aspx" class="nav-book">book now</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <img src="https://static.wixstatic.com/media/a59a43_4899b406dc34485eb3524c401c158239~mv2.png/v1/fill/w_760,h_228,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/sfumato-logo.png" alt="Sfumato Hair" class="hero-logo">
+    <h1 class="hero-headline">Hair worth talking about.</h1>
+    <p class="hero-sub">Sfumato is where creative vision meets technical craft. A Hobart salon built for people who see their hair as part of who they are.</p>
+    <div class="hero-cta-row">
+      <a href="https://sfumatohair.mylocalsalon.com/OnlineBooking/v7410/Steps/SelectServices.aspx" class="btn-silver">book your appointment</a>
+      <a href="tel:+61362240094" class="btn-outline">call (03) 6224 0094</a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <p>scroll</p>
+    <span class="tick"></span>
+  </div>
+</section>
+
+<hr class="thin-divider">
+
+<!-- EXPRESSION / ABOUT -->
+<section class="expression" id="about">
+  <div class="expression-text reveal">
+    <p class="section-tag">About the salon</p>
+    <h2 class="section-heading">It shouldn't be a risky business</h2>
+    <p>That's always been the philosophy at Sfumato. Named after the Renaissance technique of seamless blending, the salon brings that same intention to every service — whether it's a subtle refresh or a complete reinvention.</p>
+    <p>The team here are <em>artists first</em>. From globally awarded colourists to stylists who've spent decades perfecting their craft, they take the time to listen, consult, and create something that actually feels like you.</p>
+    <p>The result is hair you don't just like — hair you feel like yourself in.</p>
+  </div>
+  <div class="expression-image reveal">
+    <img src="https://static.wixstatic.com/media/a59a43_f88b546d576e4e3db0f7e807b2827fa9~mv2.jpg/v1/fill/w_800,h_600,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/a59a43_f88b546d576e4e3db0f7e807b2827fa9~mv2.jpg" alt="Sfumato Hair Salon Interior">
+  </div>
+</section>
+
+<!-- SERVICES (brief) -->
+<section class="services" id="services">
+  <div class="services-header reveal">
+    <div>
+      <p class="section-tag">What we do</p>
+      <h2 class="section-heading">Services</h2>
+    </div>
+    <a href="https://www.sfumatohair.com/pricing" class="right-link">full pricing & booking &rarr;</a>
+  </div>
+  <div class="services-grid">
+    <div class="svc-card reveal">
+      <h3>Shape & Style</h3>
+      <p>Precision cutting tailored to your face, your hair type, and the way you actually live. Includes consultation, shampoo, and finish.</p>
+      <span class="price">from $99</span>
+    </div>
+    <div class="svc-card reveal">
+      <h3>Colour & Foils</h3>
+      <p>Full spectrum colour and expertly placed foils using Goldwell's professional range. From subtle to statement — it's your call.</p>
+      <span class="price">by consultation</span>
+    </div>
+    <div class="svc-card reveal">
+      <h3>Dry & Styling</h3>
+      <p>Blowouts, event styling, and finishing for any occasion. Smooth, textured, voluminous — whatever the brief.</p>
+      <span class="price">from $55</span>
+    </div>
+    <div class="svc-card reveal">
+      <h3>Curls</h3>
+      <p>Specialised services to enhance natural texture or create beautiful, lasting waves. Curl care that gets it.</p>
+      <span class="price">by consultation</span>
+    </div>
+    <div class="svc-card reveal">
+      <h3>Treatments</h3>
+      <p>Restorative Kérastase treatments that repair, strengthen, and bring life back. Your hair deserves it.</p>
+      <span class="price">from $35</span>
+    </div>
+    <div class="svc-card reveal" style="display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center;">
+      <p style="font-family:var(--serif); font-style:italic; font-size:15px; color:var(--grey-400); line-height:1.6; margin-bottom:20px;">First time? Book by phone so we can get to know your hair.</p>
+      <a href="https://www.sfumatohair.com/pricing" class="btn-outline" style="font-size:11px; padding:12px 32px;">see all services</a>
+    </div>
+  </div>
+</section>
+
+<!-- SALON GALLERY (edge-to-edge) -->
+<div class="salon-gallery" id="salon">
+  <img src="https://static.wixstatic.com/media/a59a43_2cd6f98e3c1f49738f62493a767dca56~mv2.jpg/v1/fill/w_700,h_500,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/a59a43_2cd6f98e3c1f49738f62493a767dca56~mv2.jpg" alt="Salon" class="reveal">
+  <img src="https://static.wixstatic.com/media/a59a43_edc878235012439bb345d63e654a8345~mv2.jpg/v1/fill/w_700,h_500,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/a59a43_edc878235012439bb345d63e654a8345~mv2.jpg" alt="Styling Stations" class="reveal">
+  <img src="https://static.wixstatic.com/media/a59a43_2cc5fb0614184e998c14bec2313d62bc~mv2.jpg/v1/fill/w_700,h_500,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/a59a43_2cc5fb0614184e998c14bec2313d62bc~mv2.jpg" alt="Seating" class="reveal">
+  <img src="https://static.wixstatic.com/media/a59a43_4493339966664a569ec24b69fe259aa1~mv2.jpg/v1/fill/w_700,h_500,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/a59a43_4493339966664a569ec24b69fe259aa1~mv2.jpg" alt="Products" class="reveal">
+</div>
+
+<!-- REVIEWS -->
+<section class="reviews" id="reviews">
+  <div class="reviews-header reveal">
+    <div>
+      <p class="section-tag">What clients say</p>
+      <h2 class="section-heading">Reviews</h2>
+    </div>
+    <div class="reviews-stat">
+      <p class="big soft-chrome">90%</p>
+      <p class="label">recommend &middot; 250+ reviews</p>
+    </div>
+  </div>
+  <div class="reviews-grid">
+    <div class="review-card reveal">
+      <div>
+        <p class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</p>
+        <blockquote>I have been going to Sfumato for many years now and always feel welcome, leave very happy with my hair and generally feeling good!</blockquote>
+      </div>
+      <div class="author">
+        <p class="author-name">Felicity P.</p>
+        <p class="author-src">Facebook</p>
+      </div>
+    </div>
+    <div class="review-card reveal">
+      <div>
+        <p class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</p>
+        <blockquote>Very professional service with friendly staff. Top notch cuts, styles and colours. Worth paying that extra to get the absolute best.</blockquote>
+      </div>
+      <div class="author">
+        <p class="author-name">Verified Client</p>
+        <p class="author-src">Google</p>
+      </div>
+    </div>
+    <div class="review-card reveal">
+      <div>
+        <p class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</p>
+        <blockquote>They took me in despite being fully booked and fixed a botched colour job. The result looked like something off a fashion runway.</blockquote>
+      </div>
+      <div class="author">
+        <p class="author-name">Verified Client</p>
+        <p class="author-src">Word of Mouth</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SUSTAINABILITY -->
+<section class="sustain">
+  <div class="sustain-text reveal">
+    <p class="section-tag">Sustainability</p>
+    <p>Proudly partnering with Sustainable Salons — supporting disability workers, providing food for the homeless, and turning salon waste into planet-saving products.</p>
+    <p>Looking good shouldn't cost the earth.</p>
+  </div>
+  <div class="sustain-right reveal">
+    <img src="https://static.wixstatic.com/media/a59a43_49b22ee89d84472e882f40108085aea1~mv2.png/v1/fill/w_600,h_139,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/Sustainable%20Salons%20Logo_Horizontal_Colour_Digital_light.png" alt="Sustainable Salons">
+    <div class="brand-logos">
+      <img src="https://static.wixstatic.com/media/a59a43_f862a5086baf416f8a186394e3221e7c~mv2.png/v1/fill/w_148,h_60,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/keratase.png" alt="Kérastase">
+      <img src="https://static.wixstatic.com/media/a59a43_07c738af1151476bb06a1b74b760f108~mv2.png/v1/fill/w_216,h_44,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/goldwell.png" alt="Goldwell">
+      <img src="https://static.wixstatic.com/media/a59a43_d110e1ad58f048f492cc50aabdbd4363~mv2.png/v1/fill/w_104,h_50,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/kms.png" alt="KMS">
+    </div>
+  </div>
+</section>
+
+<!-- BOOK CTA -->
+<section class="book-cta" id="contact">
+  <div class="reveal">
+    <p class="section-tag">Ready?</p>
+    <h2 class="section-heading">Your next appointment</h2>
+    <div class="book-details">
+      <div class="book-detail">
+        <p class="label">location</p>
+        <p class="value">160 Collins St, Hobart</p>
+      </div>
+      <div class="book-detail">
+        <p class="label">phone</p>
+        <p class="value"><a href="tel:+61362240094">(03) 6224 0094</a></p>
+      </div>
+      <div class="book-detail">
+        <p class="label">hours</p>
+        <p class="value">Tue – Sat + some weeknights</p>
+      </div>
+      <div class="book-detail">
+        <p class="label">email</p>
+        <p class="value"><a href="mailto:office@sfumatohair.com">office@sfumatohair.com</a></p>
+      </div>
+    </div>
+    <div class="cta-row">
+      <a href="https://sfumatohair.mylocalsalon.com/OnlineBooking/v7410/Steps/SelectServices.aspx" class="btn-silver">book online 24/7</a>
+      <a href="tel:+61362240094" class="btn-outline">call for colour</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-left">
+    <img src="https://static.wixstatic.com/media/a59a43_4899b406dc34485eb3524c401c158239~mv2.png/v1/fill/w_562,h_168,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/sfumato-logo.png" alt="Sfumato">
+    <span>&copy; 2026</span>
+  </div>
+  <div class="footer-right">
+    <a href="https://www.facebook.com/Sfumatohair/" target="_blank">facebook</a>
+    <a href="https://www.instagram.com/sfumatohair/" target="_blank">instagram</a>
+    <a href="mailto:office@sfumatohair.com">email</a>
+  </div>
+</footer>
+
+<script>
+// Nav scroll
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 60));
+
+// Mobile nav
+document.getElementById('navToggle').addEventListener('click', () => {
+  document.getElementById('navLinks').classList.toggle('open');
+});
+document.querySelectorAll('.nav-links a').forEach(a => {
+  a.addEventListener('click', () => document.getElementById('navLinks').classList.remove('open'));
+});
+
+// Reveal on scroll
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('vis'); });
+}, { threshold: 0.08, rootMargin: '0px 0px -20px 0px' });
+document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+// Smooth scroll
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    e.preventDefault();
+    const t = document.querySelector(a.getAttribute('href'));
+    if (t) window.scrollTo({ top: t.offsetTop - 60, behavior: 'smooth' });
+  });
+});
+</script>
+
+</body>
+</html>
